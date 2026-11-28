@@ -27,8 +27,8 @@ import me.capcom.smsgateway.modules.webhooks.domain.WebHookEvent
 import java.util.Date
 
 class GatewayApi(
-    private val baseUrl: String,
-    private val privateToken: String?
+    val baseUrl: String,
+    val privateToken: String?
 ) {
     val hostname: String
         get() = Url(baseUrl).hostWithPort

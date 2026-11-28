@@ -42,10 +42,15 @@ class GatewayService(
     private var _api: GatewayApi? = null
 
     private val api
-        get() = _api ?: GatewayApi(
-            settings.serverUrl,
-            settings.privateToken
-        ).also { _api = it }
+        get() {
+            val current = _api
+            if (current != null
+                && current.baseUrl == settings.serverUrl
+                && current.privateToken == settings.privateToken) {
+                return current
+            }
+            return GatewayApi(settings.serverUrl, settings.privateToken).also { _api = it }
+        }
 
     //region Start, stop, etc...
     fun start(context: Context) {
