@@ -41,7 +41,7 @@ class GatewayService(
 
     private var _api: GatewayApi? = null
 
-    private val api
+    private val api: GatewayApi
         get() {
             val current = _api
             if (current != null
